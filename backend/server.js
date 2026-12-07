@@ -7,6 +7,7 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(cors({ origin: (process.env.CLIENT_URL || "").split(",").map(s => s.trim()) }));
 app.use(express.json());
+app.get("/", (req, res) => res.json({ app: "VaultKeeper API", status: "running" }));
 
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/passwords', require('./routes/passwords'));
