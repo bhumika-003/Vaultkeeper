@@ -16,6 +16,7 @@ app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ message: err.message || 'Server error' });
 });
 
+console.log("env keys:", Object.keys(process.env).filter(k => /MONGO|JWT|ENCRYPTION|CLIENT/.test(k)));
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => app.listen(process.env.PORT || 5001, () => console.log('Server up')))
   .catch((e) => console.error('DB error', e.message));
