@@ -5,7 +5,9 @@ const cors = require('cors');
 
 const app = express();
 app.set('trust proxy', 1);
-app.use(cors({ origin: (process.env.CLIENT_URL || "").split(",").map(s => s.trim()) }));
+const allowed = (process.env.CLIENT_URL || "").split(",").map(s => s.trim()).map(s => s.endsWith("/") ? s.slice(0, -1) : s).filter(Boolean);
+console.log("CORS allowed:", allowed);
+app.use(cors({ origin: (origin, cb) => cb(null, !origin || allowed.includes(origin)) }));
 app.use(express.json());
 app.get("/", (req, res) => res.json({ app: "VaultKeeper API", status: "running" }));
 
